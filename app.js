@@ -288,6 +288,22 @@ document.querySelectorAll("#zoneFilter .chip-btn").forEach(b => b.addEventListen
 const soundBtn = document.getElementById("soundBtn");
 function renderSound(){ soundBtn.textContent = state.sound ? "🔊" : "🔇"; }
 soundBtn.addEventListener("click", () => { state.sound = !state.sound; save(); renderSound(); pop(); });
+
+/* ---------- light / dark theme ---------- */
+const themeBtn = document.getElementById("themeBtn");
+function renderTheme(){
+  const dark = document.documentElement.dataset.theme === "dark";
+  themeBtn.textContent = dark ? "☀️" : "🌙";
+  themeBtn.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if(meta) meta.setAttribute("content", dark ? "#121f17" : "#1e4634");
+}
+themeBtn.addEventListener("click", () => {
+  const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+  document.documentElement.dataset.theme = next;
+  try{ localStorage.setItem("bingo-theme", next); }catch(e){}
+  renderTheme(); pop();
+});
 document.getElementById("resetBtn").addEventListener("click", () => {
   if(confirm("Reset all progress? Found animals and stars will be cleared.")){
     state = { found: {}, cardType: state.cardType, card: null, sound: state.sound, bingoCelebrated: {} };
@@ -295,6 +311,7 @@ document.getElementById("resetBtn").addEventListener("click", () => {
   }
 });
 
+renderTheme();
 renderSound();
 renderAll();
 
