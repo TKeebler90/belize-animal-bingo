@@ -2,20 +2,41 @@
   --cream:#faf6ee; --paper:#fffdf8; --ink:#22392e; --ink-soft:#4c6355;
   --green:#1e4634; --moss:#3e7c59; --sage:#dce8dc; --sand:#e9dcc3;
   --coral:#e07856; --gold:#c9a227; --line:#e5dcc8;
+  --topbar-bg:rgba(250,246,238,.92); --close-bg:rgba(255,253,248,.92);
+  --badge-earned:#fdf6e0; --danger-line:#d9a08f; --danger-text:#b0563a;
   --shadow:0 10px 30px rgba(30,70,52,.10), 0 2px 6px rgba(30,70,52,.06);
   --radius:20px;
 }
+html[data-theme="dark"]{
+  --cream:#121f17; --paper:#1c2e22; --ink:#edf3ea; --ink-soft:#a9bfa9;
+  --green:#2c5c44; --moss:#4f9a6d; --sage:#274434; --sand:#3a4a38;
+  --line:#2f4636;
+  --topbar-bg:rgba(18,31,23,.92); --close-bg:rgba(28,46,34,.94);
+  --badge-earned:#38331a; --danger-line:#7c4a3a; --danger-text:#e0a58f;
+  --shadow:0 10px 30px rgba(0,0,0,.35), 0 2px 6px rgba(0,0,0,.25);
+}
+html[data-theme="dark"] .brand-name,
+html[data-theme="dark"] .cat-head h2,
+html[data-theme="dark"] .stars-card h2,
+html[data-theme="dark"] .parents h2,
+html[data-theme="dark"] .modal-body h3,
+html[data-theme="dark"] .lbl,
+html[data-theme="dark"] .star-count,
+html[data-theme="dark"] .chips .chip{color:#9fd8b4;}
+html[data-theme="dark"] .found-date{color:#7cc79b;}
+html[data-theme="dark"] .btn.done{color:#9fd8b4;}
 *{box-sizing:border-box; margin:0; padding:0;}
 html{scroll-behavior:smooth;}
 body{
   font-family:"Nunito",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
   background:var(--cream); color:var(--ink); line-height:1.5;
   -webkit-font-smoothing:antialiased;
+  transition:background .3s ease, color .3s ease;
 }
 #confetti{position:fixed; inset:0; pointer-events:none; z-index:60;}
 
 /* Top bar */
-.topbar{position:sticky; top:0; z-index:40; background:rgba(250,246,238,.92); backdrop-filter:blur(8px); border-bottom:1px solid var(--line);}
+.topbar{position:sticky; top:0; z-index:40; background:var(--topbar-bg); backdrop-filter:blur(8px); border-bottom:1px solid var(--line);}
 .topbar-inner{max-width:960px; margin:0 auto; padding:10px 16px; display:flex; align-items:center; justify-content:space-between;}
 .brand{display:flex; align-items:center; gap:10px;}
 .brand-icon{width:34px; height:34px; border-radius:10px; object-fit:cover;}
@@ -72,7 +93,7 @@ main{max-width:960px; margin:0 auto; padding:14px 16px 30px;}
 .btn.primary{background:var(--green); color:#fff; box-shadow:var(--shadow);}
 .btn.primary:hover{background:var(--moss);}
 .btn.ghost{background:var(--paper); border-color:var(--line); color:var(--ink-soft);}
-.btn.danger-ghost{background:transparent; border-color:#d9a08f; color:#b0563a;}
+.btn.danger-ghost{background:transparent; border-color:var(--danger-line); color:var(--danger-text);}
 .btn.big{width:100%; font-size:1.15rem; padding:15px;}
 .btn.done{background:var(--sage); color:var(--green);}
 
@@ -108,7 +129,7 @@ main{max-width:960px; margin:0 auto; padding:14px 16px 30px;}
 .badge.earned .b-icon{filter:none; opacity:1;}
 .badge .b-name{font-weight:800; font-size:.9rem; margin-top:6px; color:var(--ink);}
 .badge .b-req{font-size:.78rem; color:var(--ink-soft); font-weight:700;}
-.badge.earned{border-color:var(--gold); background:#fdf6e0;}
+.badge.earned{border-color:var(--gold); background:var(--badge-earned);}
 .found-item{display:flex; align-items:center; gap:12px; padding:9px 0; border-bottom:1px solid var(--line);}
 .found-item:last-child{border-bottom:none;}
 .found-item img{width:52px; height:52px; border-radius:12px; object-fit:cover;}
@@ -133,7 +154,7 @@ footer{text-align:center; color:var(--ink-soft); padding:8px 16px 34px; font-siz
 .modal{background:var(--paper); width:100%; max-width:560px; max-height:92vh; overflow-y:auto; border-radius:26px 26px 0 0; position:relative; animation:slideup .3s ease;}
 @keyframes slideup{from{transform:translateY(24px); opacity:.6;} to{transform:none; opacity:1;}}
 @media(min-width:640px){ .modal-backdrop{align-items:center; padding:20px;} .modal{border-radius:26px;} }
-.modal-close{position:absolute; top:12px; right:12px; z-index:2; width:38px; height:38px; border-radius:50%; border:none; background:rgba(255,253,248,.92); font-size:1rem; cursor:pointer; box-shadow:0 2px 8px rgba(0,0,0,.2);}
+.modal-close{position:absolute; top:12px; right:12px; z-index:2; width:38px; height:38px; border-radius:50%; border:none; background:var(--close-bg); color:var(--ink); font-size:1rem; cursor:pointer; box-shadow:0 2px 8px rgba(0,0,0,.2);}
 .modal-photo img{width:100%; height:260px; object-fit:cover; display:block;}
 .modal-photo .photo-emoji{height:200px; display:flex; align-items:center; justify-content:center; font-size:5rem; background:var(--sage);}
 .modal-body{padding:20px 22px 26px;}
@@ -150,6 +171,11 @@ footer{text-align:center; color:var(--ink-soft); padding:8px 16px 34px; font-siz
 
 /* Print: bingo card only */
 @media print{
+  :root, html[data-theme="dark"]{
+    --cream:#ffffff; --paper:#ffffff; --ink:#22392e; --ink-soft:#4c6355;
+    --green:#1e4634; --moss:#3e7c59; --sage:#dce8dc; --line:#e5dcc8;
+    --shadow:none;
+  }
   .topbar,.hero,.tabs,.card-picker,.row-btns,.parents,footer,.hint,.modal-backdrop,#confetti{display:none !important;}
   body{background:#fff;}
   .view{display:none !important;}
