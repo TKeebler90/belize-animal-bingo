@@ -70,25 +70,28 @@ function renderProgress(){
 }
 
 /* ---------- bingo ---------- */
-const POOLS = {
-  easy:       () => ANIMALS.filter(a => a.level >= 3),
-  jungle:     () => ANIMALS.filter(a => a.zone === "Jungle" || a.zone === "Everywhere"),
-  sea:        () => ANIMALS.filter(a => a.zone === "Sea" || a.zone === "Everywhere"),
-  everything: () => ANIMALS.slice()
+const CARD_SPECS = {
+  easy:       { size: 5, pool: () => {
+                  const likely = shuffle(ANIMALS.filter(a => a.level >= 3));
+                  const pads = shuffle(ANIMALS.filter(a => a.level === 2)).slice(0, 24 - likely.length);
+                  return shuffle(likely.concat(pads));
+                } },
+  jungle:     { size: 5, pool: () => shuffle(ANIMALS.filter(a => a.zone === "Jungle" || a.zone === "Everywhere")) },
+  sea:        { size: 3, pool: () => shuffle(ANIMALS.filter(a => a.zone === "Sea" || a.zone === "Everywhere")) },
+  everything: { size: 5, pool: () => shuffle(ANIMALS.slice()) }
 };
-function gridSize(pool){ return pool.length >= 24 ? 5 : 4; }
 function makeCard(type){
-  const pool = POOLS[type]();
-  const size = gridSize(pool);
-  const picks = shuffle(pool).slice(0, size*size - 1);
+  const spec = CARD_SPECS[type];
+  const size = spec.size;
+  const picks = spec.pool().slice(0, size*size - 1);
   const cells = [];
-  const center = Math.floor(size*size/2);
+  const center = Math.floor(size*size/2); /* true center on odd-sized grids */
   let p = 0;
   for(let i=0;i<size*size;i++){ cells.push(i === center ? "FREE" : picks[p++].id); }
   return { type, size, cells };
 }
 function currentCard(){
-  if(!state.card || state.card.type !== state.cardType){
+  if(!state.card || state.card.type !== state.cardType || state.card.size !== CARD_SPECS[state.cardType].size){
     state.card = makeCard(state.cardType);
     state.bingoCelebrated = {};
     save();
