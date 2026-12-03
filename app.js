@@ -5,7 +5,7 @@ const STORE_KEY = "belize-animal-bingo-v1";
 const byId = {};
 ANIMALS.forEach(a => byId[a.id] = a);
 
-let state = load() || { found: {}, cardType: "easy", card: null, sound: true, bingoCelebrated: {} };
+let state = load() || { found: {}, cardType: "jungle", card: null, sound: true, bingoCelebrated: {} };
 function load(){ try { return JSON.parse(localStorage.getItem(STORE_KEY)); } catch(e){ return null; } }
 function save(){ try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch(e){} }
 
@@ -71,14 +71,8 @@ function renderProgress(){
 
 /* ---------- bingo ---------- */
 const CARD_SPECS = {
-  easy:       { size: 5, pool: () => {
-                  const likely = shuffle(ANIMALS.filter(a => a.level >= 3));
-                  const pads = shuffle(ANIMALS.filter(a => a.level === 2)).slice(0, 24 - likely.length);
-                  return shuffle(likely.concat(pads));
-                } },
   jungle:     { size: 5, pool: () => shuffle(ANIMALS.filter(a => a.zone === "Jungle" || a.zone === "Everywhere")) },
-  sea:        { size: 3, pool: () => shuffle(ANIMALS.filter(a => a.zone === "Sea" || a.zone === "Everywhere")) },
-  everything: { size: 5, pool: () => shuffle(ANIMALS.slice()) }
+  sea:        { size: 3, pool: () => shuffle(ANIMALS.filter(a => a.zone === "Sea" || a.zone === "Everywhere")) }
 };
 function makeCard(type){
   const spec = CARD_SPECS[type];
@@ -91,6 +85,7 @@ function makeCard(type){
   return { type, size, cells };
 }
 function currentCard(){
+  if(!CARD_SPECS[state.cardType]) state.cardType = "jungle";
   if(!state.card || state.card.type !== state.cardType || state.card.size !== CARD_SPECS[state.cardType].size){
     state.card = makeCard(state.cardType);
     state.bingoCelebrated = {};
