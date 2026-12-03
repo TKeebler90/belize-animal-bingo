@@ -1,0 +1,10 @@
+{
+  "name": "Belize Animal Bingo",
+  "short_name": "Animal Bingo",
+  "description": "A family wildlife spotting game for Belize.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#faf6ee",
+  "theme_color": "#1e4634",
+  "icons": [{ "src": "icon.png", "sizes": "512x512", "type": "image/png" }]
+}

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Belize Animal Bingo</title>
+<meta name="description" content="A family wildlife spotting game for Belize — bingo cards, a 38-animal checklist, and stars for every find.">
+<meta name="theme-color" content="#1e4634">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Animal Bingo">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <img src="icon.png" alt="" class="brand-icon">
+      <span class="brand-name">Belize Animal Bingo</span>
+    </div>
+    <div class="topbar-actions">
+      <span class="star-count" id="starCount" title="Animals found">⭐ 0</span>
+      <button class="icon-btn" id="soundBtn" aria-label="Toggle sound">🔊</button>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <h1>Find the wild things<br>of Belize</h1>
+    <p class="hero-sub">Spot an animal, tap its picture, and collect stars together. Hearing a howler monkey roar counts!</p>
+    <div class="progress-wrap">
+      <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+      <p class="progress-label" id="progressLabel">0 of 38 animals found</p>
+    </div>
+  </div>
+</section>
+
+<nav class="tabs" role="tablist">
+  <button class="tab active" data-tab="bingo" role="tab">🎲 Bingo</button>
+  <button class="tab" data-tab="checklist" role="tab">✅ Checklist</button>
+  <button class="tab" data-tab="stars" role="tab">⭐ My Stars</button>
+</nav>
+
+<main>
+  <!-- BINGO -->
+  <section id="view-bingo" class="view active">
+    <div class="card-picker" id="cardPicker">
+      <button class="pick active" data-card="easy">🌱 Easy Mix</button>
+      <button class="pick" data-card="jungle">🌿 Jungle</button>
+      <button class="pick" data-card="sea">🌊 Sea &amp; Beach</button>
+      <button class="pick" data-card="everything">🦜 Everything</button>
+    </div>
+    <div class="bingo-banner" id="bingoBanner" hidden>
+      <span id="bingoBannerText">BINGO! 🎉</span>
+    </div>
+    <div class="bingo-grid" id="bingoGrid"></div>
+    <p class="hint">Tap a picture when you spot the animal. Four or five in a row wins!</p>
+    <div class="row-btns">
+      <button class="btn primary" id="newCardBtn">🔀 New card</button>
+      <button class="btn ghost" id="printBtn">🖨️ Print card</button>
+    </div>
+  </section>
+
+  <!-- CHECKLIST -->
+  <section id="view-checklist" class="view">
+    <div class="filter-row" id="zoneFilter">
+      <button class="chip-btn active" data-zone="all">All animals</button>
+      <button class="chip-btn" data-zone="Jungle">🌿 Jungle</button>
+      <button class="chip-btn" data-zone="Sea">🌊 Sea</button>
+      <button class="chip-btn" data-zone="Everywhere">✨ Everywhere</button>
+      <button class="chip-btn" data-zone="todo">Still to find</button>
+    </div>
+    <div id="checklistRoot"></div>
+  </section>
+
+  <!-- STARS -->
+  <section id="view-stars" class="view">
+    <div class="stars-card">
+      <h2>Your explorer badges</h2>
+      <div class="badges" id="badges"></div>
+    </div>
+    <div class="stars-card">
+      <h2>Animals you've found</h2>
+      <div id="foundList"></div>
+    </div>
+  </section>
+
+  <section class="parents">
+    <h2>For grown-ups</h2>
+    <ul>
+      <li><strong>Finding means seeing, never approaching.</strong> Every animal shows a safety badge — “Watch from far away” and “Grown-ups only” animals count when spotted from a safe distance with an adult.</li>
+      <li><strong>Works offline.</strong> Open the page once on Wi-Fi, then add it to your home screen (Share → Add to Home Screen). Progress is saved on this device.</li>
+      <li><strong>Listening counts</strong> for howler monkeys — their dawn roars carry for miles.</li>
+    </ul>
+    <div class="row-btns">
+      <button class="btn danger-ghost" id="resetBtn">Reset all progress</button>
+    </div>
+    <details class="credits">
+      <summary>Photo credits</summary>
+      <p>Toucan (edzoocating), howler monkey (belizeontop.com), spider monkey (Rewild), coati (Pinterest), agouti (J. Cancalosi/NaturePL), kinkajou (Univision), tapir (Aratinga Tours), jaguar (La Rubeya), fruit bat (World Animal Foundation), macaws (The Ellysian), aracari (GoodFon), oropendola (P. de Munck), hummingbird (Cornell Macaulay Library), frigatebird (Audubon), iguana (Traventure Belize), basilisk (StockFood), tree frog (GetYourGuide), poison frog (animalvsanimal.com), boa (Reptile Explorer), crocodile (The Cancun Sun), fer-de-lance (Discover Images), coral snake (Howler Magazine), turtle (Oceanic Society), nurse shark (Big Fish Expeditions), stingray (DiverNet), eagle rays (YouTube), manatee (Rainforest Alliance), angelfish (Última Frontera), barracuda (WallpaperAccess), lionfish (National Geographic), urchin (Gulf Journal), man o' war (Ocean Retreat), hermit crab (The Animal Perspective), morpho (Adams Postcards), leafcutter ants (Nature TTL), tarantula (The Tarantula Collective), scorpion (iNaturalist). Wildlife facts reflect standard references for Belize and the region; sightings vary. General information, not medical advice.</p>
+    </details>
+  </section>
+</main>
+
+<footer>
+  <p>Made for a family adventure in Belize 🌴</p>
+</footer>
+
+<!-- Animal modal -->
+<div class="modal-backdrop" id="modalBackdrop" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalName">
+    <button class="modal-close" id="modalClose" aria-label="Close">✕</button>
+    <div class="modal-photo" id="modalPhoto"></div>
+    <div class="modal-body">
+      <h3 id="modalName"></h3>
+      <p class="latin" id="modalLatin"></p>
+      <div class="chips" id="modalChips"></div>
+      <p class="funfact" id="modalFun"></p>
+      <p class="look"><span class="lbl">Where to look:</span> <span id="modalLook"></span></p>
+      <div class="grownup"><span class="lbl">Grown-up note</span><p id="modalGrown"></p></div>
+      <button class="btn primary big" id="foundBtn">We found it! 🎉</button>
+      <p class="found-date" id="foundDate" hidden></p>
+    </div>
+  </div>
+</div>
+
+<script src="animals.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
