@@ -6,6 +6,15 @@
 <title>Belize Animal Bingo</title>
 <meta name="description" content="A family wildlife spotting game for Belize — bingo cards, a 38-animal checklist, and stars for every find.">
 <meta name="theme-color" content="#1e4634">
+<script>
+(function(){
+  var saved = null;
+  try{ saved = localStorage.getItem("bingo-theme"); }catch(e){}
+  var theme = (saved === "dark" || saved === "light") ? saved
+    : (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  document.documentElement.dataset.theme = theme;
+})();
+</script>
 <link rel="icon" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="manifest" href="manifest.webmanifest">
@@ -28,6 +37,7 @@
     </div>
     <div class="topbar-actions">
       <span class="star-count" id="starCount" title="Animals found">⭐ 0</span>
+      <button class="icon-btn" id="themeBtn" aria-label="Switch to dark mode">🌙</button>
       <button class="icon-btn" id="soundBtn" aria-label="Toggle sound">🔊</button>
     </div>
   </div>
