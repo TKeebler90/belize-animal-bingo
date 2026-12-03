@@ -153,7 +153,7 @@ function renderChecklist(){
   root.innerHTML = cats.map(cat => {
     let list = ANIMALS.filter(a => a.category === cat);
     if(zoneFilter === "todo") list = list.filter(a => !isFound(a.id));
-    else if(zoneFilter !== "all") list = list.filter(a => a.zone === zoneFilter);
+    else if(zoneFilter !== "all") list = list.filter(a => a.zone === zoneFilter || a.zone === "Everywhere");
     if(!list.length) return "";
     const total = ANIMALS.filter(a => a.category === cat).length;
     const got = ANIMALS.filter(a => a.category === cat && isFound(a.id)).length;
